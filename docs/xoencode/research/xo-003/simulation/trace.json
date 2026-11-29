@@ -1,0 +1,764 @@
+{
+  "status": "PASS",
+  "scenarios": 10,
+  "admissionOrderings": 24,
+  "traces": [
+    {
+      "name": "01 trivial",
+      "peak": 0,
+      "spent": 0,
+      "reserved": 0,
+      "events": [
+        {
+          "seq": 1,
+          "type": "progress",
+          "id": "primary"
+        },
+        {
+          "seq": 2,
+          "type": "proposal_skipped",
+          "id": "unneeded"
+        }
+      ]
+    },
+    {
+      "name": "02 cap and progress",
+      "peak": 3,
+      "spent": 1,
+      "reserved": 6,
+      "events": [
+        {
+          "seq": 1,
+          "type": "state",
+          "id": "a",
+          "state": "queued",
+          "why": "",
+          "agent": null
+        },
+        {
+          "seq": 2,
+          "type": "state",
+          "id": "a",
+          "state": "running",
+          "why": "",
+          "agent": "agent:a"
+        },
+        {
+          "seq": 3,
+          "type": "state",
+          "id": "b",
+          "state": "queued",
+          "why": "",
+          "agent": null
+        },
+        {
+          "seq": 4,
+          "type": "state",
+          "id": "b",
+          "state": "running",
+          "why": "",
+          "agent": "agent:b"
+        },
+        {
+          "seq": 5,
+          "type": "state",
+          "id": "c",
+          "state": "queued",
+          "why": "",
+          "agent": null
+        },
+        {
+          "seq": 6,
+          "type": "state",
+          "id": "c",
+          "state": "running",
+          "why": "",
+          "agent": "agent:c"
+        },
+        {
+          "seq": 7,
+          "type": "state",
+          "id": "d",
+          "state": "queued",
+          "why": "",
+          "agent": null
+        },
+        {
+          "seq": 8,
+          "type": "progress",
+          "id": "primary"
+        },
+        {
+          "seq": 9,
+          "type": "progress",
+          "id": "a"
+        },
+        {
+          "seq": 10,
+          "type": "progress",
+          "id": "b"
+        },
+        {
+          "seq": 11,
+          "type": "progress",
+          "id": "c"
+        },
+        {
+          "seq": 12,
+          "type": "state",
+          "id": "a",
+          "state": "waiting",
+          "why": "",
+          "agent": "agent:a"
+        },
+        {
+          "seq": 13,
+          "type": "state",
+          "id": "a",
+          "state": "running",
+          "why": "",
+          "agent": "agent:a"
+        },
+        {
+          "seq": 14,
+          "type": "state",
+          "id": "b",
+          "state": "completed",
+          "why": "test evidence",
+          "agent": "agent:b"
+        },
+        {
+          "seq": 15,
+          "type": "result",
+          "id": "b",
+          "evidence": "test evidence"
+        },
+        {
+          "seq": 16,
+          "type": "state",
+          "id": "d",
+          "state": "running",
+          "why": "",
+          "agent": "agent:d"
+        }
+      ]
+    },
+    {
+      "name": "03 reuse and review",
+      "peak": 2,
+      "spent": 2,
+      "reserved": 2,
+      "events": [
+        {
+          "seq": 1,
+          "type": "state",
+          "id": "a",
+          "state": "queued",
+          "why": "",
+          "agent": null
+        },
+        {
+          "seq": 2,
+          "type": "state",
+          "id": "a",
+          "state": "running",
+          "why": "",
+          "agent": "agent:a"
+        },
+        {
+          "seq": 3,
+          "type": "state",
+          "id": "a",
+          "state": "completed",
+          "why": "defect witness",
+          "agent": "agent:a"
+        },
+        {
+          "seq": 4,
+          "type": "result",
+          "id": "a",
+          "evidence": "defect witness"
+        },
+        {
+          "seq": 5,
+          "type": "integrated",
+          "id": "a",
+          "evidence": "defect witness"
+        },
+        {
+          "seq": 6,
+          "type": "state",
+          "id": "b",
+          "state": "queued",
+          "why": "",
+          "agent": null
+        },
+        {
+          "seq": 7,
+          "type": "state",
+          "id": "b",
+          "state": "running",
+          "why": "",
+          "agent": "agent:a"
+        },
+        {
+          "seq": 8,
+          "type": "state",
+          "id": "c",
+          "state": "queued",
+          "why": "",
+          "agent": null
+        },
+        {
+          "seq": 9,
+          "type": "state",
+          "id": "c",
+          "state": "running",
+          "why": "",
+          "agent": "agent:c"
+        },
+        {
+          "seq": 10,
+          "type": "state",
+          "id": "bad",
+          "state": "rejected",
+          "why": "provider/capability/context/permission/estimate",
+          "agent": null
+        },
+        {
+          "seq": 11,
+          "type": "state",
+          "id": "oversize",
+          "state": "rejected",
+          "why": "provider/capability/context/permission/estimate",
+          "agent": null
+        },
+        {
+          "seq": 12,
+          "type": "state",
+          "id": "b",
+          "state": "completed",
+          "why": "second review",
+          "agent": "agent:a"
+        },
+        {
+          "seq": 13,
+          "type": "result",
+          "id": "b",
+          "evidence": "second review"
+        },
+        {
+          "seq": 14,
+          "type": "retired",
+          "agent": "agent:a"
+        }
+      ]
+    },
+    {
+      "name": "04 capabilities",
+      "peak": 2,
+      "spent": 0,
+      "reserved": 4,
+      "events": [
+        {
+          "seq": 1,
+          "type": "degraded",
+          "id": "a",
+          "capability": "reasoning"
+        },
+        {
+          "seq": 2,
+          "type": "state",
+          "id": "a",
+          "state": "queued",
+          "why": "",
+          "agent": null
+        },
+        {
+          "seq": 3,
+          "type": "state",
+          "id": "a",
+          "state": "running",
+          "why": "",
+          "agent": "agent:a"
+        },
+        {
+          "seq": 4,
+          "type": "state",
+          "id": "b",
+          "state": "rejected",
+          "why": "provider/capability/context/permission/estimate",
+          "agent": null
+        },
+        {
+          "seq": 5,
+          "type": "state",
+          "id": "c",
+          "state": "queued",
+          "why": "",
+          "agent": null
+        },
+        {
+          "seq": 6,
+          "type": "state",
+          "id": "c",
+          "state": "running",
+          "why": "",
+          "agent": "agent:c"
+        },
+        {
+          "seq": 7,
+          "type": "progress",
+          "id": "a"
+        },
+        {
+          "seq": 8,
+          "type": "progress",
+          "id": "c"
+        }
+      ]
+    },
+    {
+      "name": "05 all local",
+      "peak": 2,
+      "spent": 0,
+      "reserved": 4,
+      "events": [
+        {
+          "seq": 1,
+          "type": "state",
+          "id": "a",
+          "state": "queued",
+          "why": "",
+          "agent": null
+        },
+        {
+          "seq": 2,
+          "type": "state",
+          "id": "a",
+          "state": "running",
+          "why": "",
+          "agent": "agent:a"
+        },
+        {
+          "seq": 3,
+          "type": "state",
+          "id": "b",
+          "state": "queued",
+          "why": "",
+          "agent": null
+        },
+        {
+          "seq": 4,
+          "type": "state",
+          "id": "b",
+          "state": "running",
+          "why": "",
+          "agent": "agent:b"
+        },
+        {
+          "seq": 5,
+          "type": "state",
+          "id": "c",
+          "state": "rejected",
+          "why": "provider/capability/context/permission/estimate",
+          "agent": null
+        },
+        {
+          "seq": 6,
+          "type": "progress",
+          "id": "primary"
+        }
+      ]
+    },
+    {
+      "name": "06 failure cancellation reconciliation",
+      "peak": 3,
+      "spent": 2,
+      "reserved": 0,
+      "events": [
+        {
+          "seq": 1,
+          "type": "state",
+          "id": "a",
+          "state": "queued",
+          "why": "",
+          "agent": null
+        },
+        {
+          "seq": 2,
+          "type": "state",
+          "id": "a",
+          "state": "running",
+          "why": "",
+          "agent": "agent:a"
+        },
+        {
+          "seq": 3,
+          "type": "state",
+          "id": "b",
+          "state": "queued",
+          "why": "",
+          "agent": null
+        },
+        {
+          "seq": 4,
+          "type": "state",
+          "id": "b",
+          "state": "running",
+          "why": "",
+          "agent": "agent:b"
+        },
+        {
+          "seq": 5,
+          "type": "state",
+          "id": "c",
+          "state": "queued",
+          "why": "",
+          "agent": null
+        },
+        {
+          "seq": 6,
+          "type": "state",
+          "id": "c",
+          "state": "running",
+          "why": "",
+          "agent": "agent:c"
+        },
+        {
+          "seq": 7,
+          "type": "state",
+          "id": "d",
+          "state": "queued",
+          "why": "",
+          "agent": null
+        },
+        {
+          "seq": 8,
+          "type": "state",
+          "id": "a",
+          "state": "reconciling",
+          "why": "unknown side effect; no retry",
+          "agent": "agent:a"
+        },
+        {
+          "seq": 9,
+          "type": "state",
+          "id": "b",
+          "state": "failed",
+          "why": "",
+          "agent": "agent:b"
+        },
+        {
+          "seq": 10,
+          "type": "state",
+          "id": "d",
+          "state": "running",
+          "why": "",
+          "agent": "agent:d"
+        },
+        {
+          "seq": 11,
+          "type": "message",
+          "id": "c",
+          "body": "stop"
+        },
+        {
+          "seq": 12,
+          "type": "parent_interrupted"
+        },
+        {
+          "seq": 13,
+          "type": "state",
+          "id": "c",
+          "state": "cancelling",
+          "why": "",
+          "agent": "agent:c"
+        },
+        {
+          "seq": 14,
+          "type": "state",
+          "id": "d",
+          "state": "cancelling",
+          "why": "",
+          "agent": "agent:d"
+        },
+        {
+          "seq": 15,
+          "type": "proposal_skipped",
+          "id": "e"
+        },
+        {
+          "seq": 16,
+          "type": "state",
+          "id": "a",
+          "state": "cancelled",
+          "why": "reconciled",
+          "agent": "agent:a"
+        },
+        {
+          "seq": 17,
+          "type": "state",
+          "id": "c",
+          "state": "cancelled",
+          "why": "",
+          "agent": "agent:c"
+        },
+        {
+          "seq": 18,
+          "type": "state",
+          "id": "d",
+          "state": "cancelled",
+          "why": "",
+          "agent": "agent:d"
+        }
+      ]
+    },
+    {
+      "name": "07 reconnect",
+      "peak": 1,
+      "spent": 1,
+      "reserved": 0,
+      "events": [
+        {
+          "seq": 1,
+          "type": "state",
+          "id": "a",
+          "state": "queued",
+          "why": "",
+          "agent": null
+        },
+        {
+          "seq": 2,
+          "type": "state",
+          "id": "a",
+          "state": "running",
+          "why": "",
+          "agent": "agent:a"
+        },
+        {
+          "seq": 3,
+          "type": "state",
+          "id": "a",
+          "state": "waiting",
+          "why": "",
+          "agent": "agent:a"
+        },
+        {
+          "seq": 4,
+          "type": "progress",
+          "id": "primary"
+        },
+        {
+          "seq": 5,
+          "type": "state",
+          "id": "a",
+          "state": "running",
+          "why": "",
+          "agent": "agent:a"
+        },
+        {
+          "seq": 6,
+          "type": "state",
+          "id": "a",
+          "state": "completed",
+          "why": "done",
+          "agent": "agent:a"
+        },
+        {
+          "seq": 7,
+          "type": "result",
+          "id": "a",
+          "evidence": "done"
+        }
+      ]
+    },
+    {
+      "name": "08 budget and provider",
+      "peak": 1,
+      "spent": 3,
+      "reserved": 0,
+      "events": [
+        {
+          "seq": 1,
+          "type": "state",
+          "id": "a",
+          "state": "queued",
+          "why": "",
+          "agent": null
+        },
+        {
+          "seq": 2,
+          "type": "state",
+          "id": "a",
+          "state": "running",
+          "why": "",
+          "agent": "agent:a"
+        },
+        {
+          "seq": 3,
+          "type": "state",
+          "id": "b",
+          "state": "rejected",
+          "why": "budget",
+          "agent": null
+        },
+        {
+          "seq": 4,
+          "type": "state",
+          "id": "c",
+          "state": "rejected",
+          "why": "provider/capability/context/permission/estimate",
+          "agent": null
+        },
+        {
+          "seq": 5,
+          "type": "state",
+          "id": "d",
+          "state": "rejected",
+          "why": "provider/capability/context/permission/estimate",
+          "agent": null
+        },
+        {
+          "seq": 6,
+          "type": "state",
+          "id": "a",
+          "state": "completed",
+          "why": "usage unknown",
+          "agent": "agent:a"
+        },
+        {
+          "seq": 7,
+          "type": "result",
+          "id": "a",
+          "evidence": "usage unknown"
+        }
+      ]
+    },
+    {
+      "name": "09 ownership and backpressure",
+      "peak": 1,
+      "spent": 1,
+      "reserved": 2,
+      "events": [
+        {
+          "seq": 1,
+          "type": "state",
+          "id": "a",
+          "state": "queued",
+          "why": "",
+          "agent": null
+        },
+        {
+          "seq": 2,
+          "type": "state",
+          "id": "a",
+          "state": "running",
+          "why": "",
+          "agent": "agent:a"
+        },
+        {
+          "seq": 3,
+          "type": "state",
+          "id": "b",
+          "state": "queued",
+          "why": "",
+          "agent": null
+        },
+        {
+          "seq": 4,
+          "type": "state",
+          "id": "c",
+          "state": "rejected",
+          "why": "queue_full",
+          "agent": null
+        },
+        {
+          "seq": 5,
+          "type": "state",
+          "id": "d",
+          "state": "rejected",
+          "why": "provider/capability/context/permission/estimate",
+          "agent": null
+        },
+        {
+          "seq": 6,
+          "type": "state",
+          "id": "a",
+          "state": "completed",
+          "why": "patch",
+          "agent": "agent:a"
+        },
+        {
+          "seq": 7,
+          "type": "result",
+          "id": "a",
+          "evidence": "patch"
+        },
+        {
+          "seq": 8,
+          "type": "state",
+          "id": "b",
+          "state": "running",
+          "why": "",
+          "agent": "agent:b"
+        }
+      ]
+    },
+    {
+      "name": "10 delegation policies",
+      "peak": 2,
+      "spent": 0,
+      "reserved": 4,
+      "events": [
+        {
+          "seq": 1,
+          "type": "proposal_skipped",
+          "id": "a"
+        },
+        {
+          "seq": 2,
+          "type": "state",
+          "id": "b",
+          "state": "queued",
+          "why": "",
+          "agent": null
+        },
+        {
+          "seq": 3,
+          "type": "state",
+          "id": "b",
+          "state": "running",
+          "why": "",
+          "agent": "agent:b"
+        },
+        {
+          "seq": 4,
+          "type": "proposal_skipped",
+          "id": "c"
+        },
+        {
+          "seq": 5,
+          "type": "proposal_skipped",
+          "id": "d"
+        },
+        {
+          "seq": 6,
+          "type": "state",
+          "id": "e",
+          "state": "queued",
+          "why": "",
+          "agent": null
+        },
+        {
+          "seq": 7,
+          "type": "state",
+          "id": "e",
+          "state": "running",
+          "why": "",
+          "agent": "agent:e"
+        }
+      ]
+    }
+  ]
+}
