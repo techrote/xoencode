@@ -1,0 +1,301 @@
+{
+  "status": "PASS",
+  "cases": 4,
+  "checks": [
+    {
+      "name": "terminal report is not idle; late doorbell",
+      "peak": 3,
+      "events": [
+        {
+          "seq": 1,
+          "type": "reserved",
+          "id": "a",
+          "g": 1,
+          "count": 1
+        },
+        {
+          "seq": 2,
+          "type": "reserved",
+          "id": "b",
+          "g": 1,
+          "count": 2
+        },
+        {
+          "seq": 3,
+          "type": "reserved",
+          "id": "c",
+          "g": 1,
+          "count": 3
+        },
+        {
+          "seq": 4,
+          "type": "observed",
+          "id": "a",
+          "g": 1,
+          "terminal": true,
+          "pending": true,
+          "count": 3
+        },
+        {
+          "seq": 5,
+          "type": "denied",
+          "id": "d",
+          "g": 1,
+          "count": 3
+        },
+        {
+          "seq": 6,
+          "type": "wake_allowed",
+          "id": "a",
+          "g": 1,
+          "count": 3
+        },
+        {
+          "seq": 7,
+          "type": "observed",
+          "id": "a",
+          "g": 1,
+          "terminal": false,
+          "idle": false,
+          "pending": false,
+          "count": 3
+        },
+        {
+          "seq": 8,
+          "type": "observed",
+          "id": "a",
+          "g": 1,
+          "terminal": true,
+          "idle": true,
+          "count": 3
+        },
+        {
+          "seq": 9,
+          "type": "released",
+          "id": "a",
+          "g": 1,
+          "count": 2
+        },
+        {
+          "seq": 10,
+          "type": "reserved",
+          "id": "d",
+          "g": 1,
+          "count": 3
+        }
+      ]
+    },
+    {
+      "name": "cancel acknowledgement, background work and uncertainty",
+      "peak": 3,
+      "events": [
+        {
+          "seq": 1,
+          "type": "reserved",
+          "id": "a",
+          "g": 1,
+          "count": 1
+        },
+        {
+          "seq": 2,
+          "type": "reserved",
+          "id": "b",
+          "g": 1,
+          "count": 2
+        },
+        {
+          "seq": 3,
+          "type": "reserved",
+          "id": "c",
+          "g": 1,
+          "count": 3
+        },
+        {
+          "seq": 4,
+          "type": "observed",
+          "id": "a",
+          "g": 1,
+          "terminal": true,
+          "idle": true,
+          "background": true,
+          "count": 3
+        },
+        {
+          "seq": 5,
+          "type": "denied",
+          "id": "d",
+          "g": 1,
+          "count": 3
+        },
+        {
+          "seq": 6,
+          "type": "observed",
+          "id": "a",
+          "g": 1,
+          "background": false,
+          "ambiguous": true,
+          "count": 3
+        },
+        {
+          "seq": 7,
+          "type": "denied",
+          "id": "d",
+          "g": 1,
+          "count": 3
+        },
+        {
+          "seq": 8,
+          "type": "observed",
+          "id": "a",
+          "g": 1,
+          "ambiguous": false,
+          "count": 3
+        },
+        {
+          "seq": 9,
+          "type": "released",
+          "id": "a",
+          "g": 1,
+          "count": 2
+        },
+        {
+          "seq": 10,
+          "type": "reserved",
+          "id": "d",
+          "g": 1,
+          "count": 3
+        }
+      ]
+    },
+    {
+      "name": "stale generation cannot settle reused child",
+      "peak": 1,
+      "events": [
+        {
+          "seq": 1,
+          "type": "reserved",
+          "id": "a",
+          "g": 1,
+          "count": 1
+        },
+        {
+          "seq": 2,
+          "type": "observed",
+          "id": "a",
+          "g": 1,
+          "terminal": true,
+          "idle": true,
+          "count": 1
+        },
+        {
+          "seq": 3,
+          "type": "released",
+          "id": "a",
+          "g": 1,
+          "count": 0
+        },
+        {
+          "seq": 4,
+          "type": "reserved",
+          "id": "a",
+          "g": 2,
+          "count": 1
+        },
+        {
+          "seq": 5,
+          "type": "stale",
+          "id": "a",
+          "g": 1,
+          "count": 1
+        },
+        {
+          "seq": 6,
+          "type": "wake_blocked",
+          "id": "a",
+          "g": 1,
+          "count": 1
+        },
+        {
+          "seq": 7,
+          "type": "observed",
+          "id": "a",
+          "g": 2,
+          "terminal": true,
+          "idle": true,
+          "count": 1
+        },
+        {
+          "seq": 8,
+          "type": "released",
+          "id": "a",
+          "g": 2,
+          "count": 0
+        },
+        {
+          "seq": 9,
+          "type": "denied",
+          "id": "a",
+          "g": 2,
+          "count": 0
+        }
+      ]
+    },
+    {
+      "name": "stop freezes successor, retains unresolved leases",
+      "peak": 1,
+      "events": [
+        {
+          "seq": 1,
+          "type": "reserved",
+          "id": "a",
+          "g": 1,
+          "count": 1
+        },
+        {
+          "seq": 2,
+          "type": "frozen",
+          "count": 1
+        },
+        {
+          "seq": 3,
+          "type": "wake_blocked",
+          "id": "a",
+          "g": 1,
+          "count": 1
+        },
+        {
+          "seq": 4,
+          "type": "denied",
+          "id": "b",
+          "g": 1,
+          "count": 1
+        },
+        {
+          "seq": 5,
+          "type": "observed",
+          "id": "a",
+          "g": 1,
+          "terminal": true,
+          "idle": true,
+          "ambiguous": true,
+          "count": 1
+        },
+        {
+          "seq": 6,
+          "type": "observed",
+          "id": "a",
+          "g": 1,
+          "ambiguous": false,
+          "count": 1
+        },
+        {
+          "seq": 7,
+          "type": "released",
+          "id": "a",
+          "g": 1,
+          "count": 0
+        }
+      ]
+    }
+  ]
+}
