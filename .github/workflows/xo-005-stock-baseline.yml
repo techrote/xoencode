@@ -1,0 +1,51 @@
+name: XO-005 stock native baseline
+
+on:
+  push:
+    branches: [feature/xo-005-native-admission]
+    paths:
+      - '.github/workflows/xo-005-stock-baseline.yml'
+      - 'docs/xoencode/development/xo-005/run-stock-baseline.sh'
+
+permissions:
+  contents: read
+
+jobs:
+  stock-baseline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Checkout qualification harness
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - name: Checkout unmodified pinned native host
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: ddd0febe31ac516ecf5152c44de5a7807a8895ac
+          path: stock
+          persist-credentials: false
+      - name: Setup Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - name: Setup pinned Bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+        with:
+          bun-version: '1.4.4'
+      - name: Configure ephemeral test git identity
+        run: |
+          git config --global user.name xo005-test
+          git config --global user.email xo005-test@example.invalid
+      - name: Run native stock baseline
+        run: bash docs/xoencode/development/xo-005/run-stock-baseline.sh "$GITHUB_WORKSPACE/stock" "$RUNNER_TEMP/xo005-stock"
+        env:
+          RECORD: 'false'
+      - name: Retain exact baseline logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: xo005-stock-baseline
+          path: ${{ runner.temp }}/xo005-stock/
+          if-no-files-found: warn
+          retention-days: 14
